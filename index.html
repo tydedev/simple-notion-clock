@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orologio Widget AM/PM</title>
+    <style>
+      #clock {
+        font-family: "Arial", sans-serif;
+        font-size: 2rem;
+        background: #222;
+        color: #fff;
+        padding: 10px 20px;
+        border-radius: 8px;
+        display: inline-block;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="clock">00:00:00 AM</div>
+
+    <script>
+      function updateClock() {
+        const now = new Date();
+        let hours = now.getHours();
+        const minutes = now.getMinutes();
+        const seconds = now.getSeconds();
+
+        // Determina AM o PM
+        const ampm = hours >= 12 ? "PM" : "AM";
+
+        // Converte in formato 12 ore
+        hours = hours % 12;
+        hours = hours ? hours : 12; // se hours = 0, diventa 12
+
+        // Aggiunge lo zero davanti se <10
+        const strHours = hours < 10 ? "0" + hours : hours;
+        const strMinutes = minutes < 10 ? "0" + minutes : minutes;
+        const strSeconds = seconds < 10 ? "0" + seconds : seconds;
+
+        document.getElementById(
+          "clock"
+        ).textContent = `${strHours}:${strMinutes}:${strSeconds} ${ampm}`;
+      }
+
+      updateClock();
+      setInterval(updateClock, 1000);
+    </script>
+  </body>
+</html>
